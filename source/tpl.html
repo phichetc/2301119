@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
-<title>แคลคูลัสธุรกิจ 2301119</title>
-<meta name="claude:search" content="สไลด์สอนวิชา 2301119 แคลคูลัสเชิงธุรกิจ 50 ชั่วโมง 16 หัวข้อ ภาษาไทย มีบทนิยาม ตัวอย่างทำทีละขั้น และแบบฝึกหัดที่กดเปิดเฉลยได้ โทนดำ ขาว ชมพู เลื่อนด้วยปุ่มลูกศรและกระโดดไปยังชั่วโมงที่ต้องการจากสารบัญ Business calculus lecture slides.">
+<title>Calculus for Business (2301119)</title>
+<meta name="claude:search" content="Calculus for Business (2301119) สไลด์สอนแคลคูลัสเชิงธุรกิจ 50 ชั่วโมง 16 หัวข้อ ภาษาไทย มีบทนิยาม ตัวอย่างทำทีละขั้น และแบบฝึกหัดที่กดเปิดเฉลยได้ มีกราฟเคลื่อนไหวอธิบายแนวคิด โทนดำ ขาว ชมพู เลื่อนด้วยปุ่มลูกศรและกระโดดไปยังชั่วโมงที่ต้องการจากสารบัญ Business calculus lecture slides.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>/*FONTS*/</style>
 <style>/*KATEXCSS*/</style>
@@ -73,6 +73,15 @@ button:hover{background:#3b3438}button:focus-visible,a:focus-visible{outline:3px
 #toc h3{margin:0 0 4px;font:600 18px/1.4 "Plex Thai",sans-serif}
 #toc a{display:flex;gap:10px;color:inherit;text-decoration:none;padding:5px 0}#toc a:hover{color:var(--deep);text-decoration:underline}
 #toc a span{flex:0 0 26px;color:var(--deep);text-align:right}
+.rp{font-size:16px;color:#6b5f65;text-align:center;margin-top:4px}.fig:has(.rp){cursor:pointer}
+@keyframes draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes fade{from{opacity:0}}@keyframes up{from{opacity:0;transform:translateY(14px)}}@keyframes rise{from{transform:translateY(60%)}}@keyframes pop{from{opacity:0;r:0}}
+.s.on{animation:fade .25s}
+.on .c{animation:draw 1.4s ease-in-out}.on .pt{animation:pop .35s 1.2s backwards}.on .sh{animation:fade .8s 1.1s backwards}
+.f.v{animation:up .32s ease-out}
+.on.dv .big{animation:rise .7s cubic-bezier(.2,.8,.2,1)}.on.dv .hrs span{animation:up .4s backwards}
+.on.dv .hrs span:nth-child(2){animation-delay:.08s}.on.dv .hrs span:nth-child(3){animation-delay:.16s}.on.dv .hrs span:nth-child(4){animation-delay:.24s}.on.dv .hrs span:nth-child(n+5){animation-delay:.32s}
+.on.cv h1{animation:up .7s ease-out}.on.cv p{animation:up .7s .15s ease-out backwards}
 @media(max-width:700px) and (orientation:portrait){
 body{overflow:auto;background:#fff}#stage{position:static;width:auto;height:auto;transform:none!important}
 .s{position:relative;min-height:100dvh;font-size:17px;padding-bottom:70px}
@@ -86,8 +95,8 @@ table{display:block;overflow-x:auto;min-width:0}td,th{padding-right:14px}
 .pl .g{grid-template-columns:minmax(0,1fr);grid-auto-flow:row;grid-template-rows:none;font-size:16px}
 #bar{opacity:1}#bar button{padding:0 9px;font-size:15px}.st{min-height:34px;flex-shrink:0}.st::before{top:0;width:26px;height:26px;line-height:26px;font-size:14px}}
 @media print{@page{size:1280px 720px;margin:0}body{overflow:visible;height:auto}#stage{position:static;transform:none!important;height:auto}
-.s{display:flex!important;position:relative;height:720px;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}.f{visibility:visible}#bar,#toc,.hint{display:none!important}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.s{display:flex!important;position:relative;height:720px;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}.f{visibility:visible}*{animation:none!important}.rp{display:none}#bar,#toc,.hint{display:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important}}
 </style></head><body>
 <main id="stage">
 <!--SLIDES-->
@@ -101,9 +110,28 @@ const S=[...document.querySelectorAll('.s')],$=i=>document.getElementById(i),sta
 const tex=s=>{if(s.done)return;s.done=1;const w=document.createTreeWalker(s,4),L=[];while(w.nextNode())if(w.currentNode.data.includes('$')&&!w.currentNode.parentNode.closest('svg'))L.push(w.currentNode);
  for(const n of L){const big=n.parentNode.closest('.st,.a,.q');const o=document.createElement('span');
   n.data.split(/(\$[^$]+\$)/).forEach(t=>{if(/^\$.+\$$/.test(t)){const e=document.createElement('span');katex.render((big?'\\displaystyle ':'')+t.slice(1,-1),e,{throwOnError:false,strict:false,output:'html'});o.append(e)}else o.append(t)});n.replaceWith(...o.childNodes)}};
+
+// ---- แอนิเมชันประกอบแนวคิด: draw(e) เมื่อ e ไล่จาก 0 ถึง 1
+const still=matchMedia('(prefers-reduced-motion:reduce)');let raf=0;
+const P='#b3265f',tx=(x,y,s)=>`<text x="${x}" y="${y}" font-size="19" fill="${P}" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke">${s}</text>`,
+ ln=(a,b,c,d,w=3,k=P)=>`<path d="M${a} ${b}L${c} ${d}" stroke="${k}" stroke-width="${w}" fill="none"/>`,dot=(x,y,r=7)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${P}"/>`;
+const ease=t=>t<.5?2*t*t:1-2*(1-t)*(1-t);
+const AN={
+ secant:{ms:7000,d(e,X,Y){const q=3.6-2.6*e,m=(q+1)/2,a=Math.max(-.5,1-2/m),b=Math.min(4,1+7/m);return ln(X(a),Y(1+m*(a-1)),X(b),Y(1+m*(b-1)))+dot(X(q),Y(q*q/2+.5))+tx(X(.3),Y(7.2),'ความชัน '+m.toFixed(2))}},
+ limit:{ms:6000,d(e,X,Y){const h=1.6*(1-e)+.01,l=1-h,r=1+h;return [l,r].map(x=>ln(X(x),Y(0),X(x),Y(x+1),1.5)+dot(X(x),Y(x+1))).join('')+tx(X(1.3),Y(1.05),`f(${l.toFixed(2)}) = ${(l+1).toFixed(2)}`)+tx(X(1.3),Y(.65),`f(${r.toFixed(2)}) = ${(r+1).toFixed(2)}`)}},
+ riemann:{ms:9000,lin:1,d(e,X,Y){const n=[4,8,16,32,64][Math.min(4,Math.floor(e*5))],w=3.5/n,f=x=>.3*x*x+1;let s='',S=0;for(let i=0;i<n;i++){const x=.5+i*w,y=f(x+w);S+=y*w;s+=`<rect x="${X(x)}" y="${Y(y)}" width="${X(x+w)-X(x)-(n>20?.6:2)}" height="${Y(0)-Y(y)}" fill="#f8c9da"/>`}return s+tx(X(.25),Y(6.3),`${n} แท่ง รวม ${S.toFixed(2)}`)+tx(X(.25),Y(5.6),'ค่าจริง 9.89')}},
+ sweep:{ms:7000,d(e,X,Y){const t=1.05+7.75*e;let p=`M${X(1)} ${Y(0)}`;for(let i=0;i<=60;i++){const x=1+(t-1)*i/60;p+=`L${X(x)} ${Y(1/x/x)}`}return `<path d="${p}L${X(t)} ${Y(0)}Z" fill="#f8c9da"/>`+ln(X(t),Y(0),X(t),Y(.42),2)+tx(X(3.1),Y(1.0),`t = ${t.toFixed(1)}`)+tx(X(3.1),Y(.88),`พื้นที่ 1 − 1/t = ${(1-1/t).toFixed(2)}`)}},
+ roll:{ms:8000,lin:1,d(e,X,Y){const x=-1.7+3.4*e,y=x**3-2*x,m=3*x*x-2,k=(Y(0)-Y(1))/(X(1)-X(0)),L=80/Math.hypot(1,m*k),a=X(x),b=Y(y);return ln(a-L,b+L*m*k,a+L,b-L*m*k)+dot(a,b)+tx(X(-1.35),Y(-3.4),x<0?'f″ < 0 เส้นสัมผัสอยู่เหนือกราฟ':'f″ > 0 เส้นสัมผัสอยู่ใต้กราฟ')}},
+ shift:{ms:5000,d(e,X,Y){const t=14*e,x=(69-t)/5.75,b=(109-t)/5;return ln(X(0),Y(1+t),X(Math.min(20,b)),Y(1+t+5*Math.min(20,b)),2.5)+dot(X(x),Y(70-.75*x))+tx(X(.8),Y(100),'ภาษี t = '+t.toFixed(1)+' บาท')}},
+ grow:{ms:6000,d(e,X,Y){const r=1+(Math.sqrt(20)-1)*e;let p='';for(let i=0;i<=50;i++){const a=Math.PI/2*i/50;p+=(i?'L':'M')+X(r*Math.cos(a))+' '+Y(r*Math.sin(a))}return `<path d="${p}" fill="none" stroke="${P}" stroke-width="3.5"/>`+tx(X(4.5),Y(4.6),'f = '+(r*r).toFixed(1))}}};
+const frame=(v,e)=>{const [a,b,c,d]=v.dataset.r.split(',').map(Number),X=x=>+(16+(x-a)/(b-a)*398).toFixed(1),Y=y=>+(384-(y-c)/(d-c)*368).toFixed(1);v.querySelector('.an').innerHTML=AN[v.dataset.an].d(e,X,Y)};
+const cover=ms=>{const f=x=>470-210*Math.sin((x-430)/250)-(x-430)*.12,k=Math.min(4,ms/2400),q=Math.floor(k),u=q<4?ease(Math.min(1,(k-q)*2.2)):1,n=4*2**q,w=624/n;let s='';for(let i=0;i<n;i++){const x=620+i*w,own=f(x+w/2),pw=w*2,par=q?f(620+Math.floor(i/2)*pw+pw/2):720,y=par+(own-par)*u;s+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(w-Math.max(.7,3-q*.6)).toFixed(1)}" height="${(720-y).toFixed(1)}"/>`}$('cvb').innerHTML=s};
+const play=()=>{cancelAnimationFrame(raf);const s=S[cur],v=s.querySelector('svg[data-an]'),cv=s.id==='start';if(!v&&!cv)return;
+ if(still.matches){v?frame(v,1):cover(5000);return}
+ let t0;const tick=t=>{t0??=t;const d=t-t0;if(cv)cover(d%14000);else{const A=AN[v.dataset.an],e=Math.min(1,Math.max(0,(d-900)/A.ms));frame(v,A.lin?e:ease(e));if(e>=1)return}raf=requestAnimationFrame(tick)};v?frame(v,0):cover(0);raf=requestAnimationFrame(tick)};
 const narrow=()=>matchMedia('(max-width:700px) and (orientation:portrait)').matches;
 const fit=()=>{if(narrow()){stage.style.transform='';return}const k=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform=`scale(${k}) translate(-50%,-50%)`};
-const go=(i,all)=>{i=Math.max(0,Math.min(S.length-1,i));S[cur].classList.remove('on');cur=i;const s=S[i];tex(s);s.classList.add('on');s.querySelectorAll('.f').forEach(f=>f.classList.toggle('v',!!all));if(narrow())scrollTo(0,0);
+const go=(i,all)=>{i=Math.max(0,Math.min(S.length-1,i));S[cur].classList.remove('on');cur=i;const s=S[i];tex(s);s.classList.add('on');s.querySelectorAll('.f').forEach(f=>f.classList.toggle('v',!!all));if(narrow())scrollTo(0,0);play();
  try{history.replaceState(null,'','#'+s.id)}catch(e){}setTimeout(()=>S[i+1]&&tex(S[i+1]),30)};
 const next=()=>{const f=S[cur].querySelector('.f:not(.v)');if(f&&!S[cur].classList.contains('all'))f.classList.add('v');else go(cur+1)};
 const prev=()=>{const v=S[cur].querySelectorAll('.f.v');if(v.length)v[v.length-1].classList.remove('v');else go(cur-1,true)};
@@ -115,15 +143,15 @@ addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=
  if(e.target.closest('button,a')&&(k===' '||k==='Enter'))return;
  if(['ArrowRight','PageDown',' ','Enter'].includes(k)){e.preventDefault();next()}else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
  else if(k==='ArrowDown'&&!narrow())go(cur+1);else if(k==='ArrowUp'&&!narrow())go(cur-1);else if(k==='Home')go(0);else if(k==='End')go(S.length-1);
- else if(e.code==='KeyM')toc(true);else if(e.code==='KeyA')ans();else if(e.code==='KeyF')full()});
+ else if(e.code==='KeyM')toc(true);else if(e.code==='KeyA')ans();else if(e.code==='KeyF')full();else if(e.code==='KeyR')play()});
 let tm;const show=()=>{$('bar').classList.add('show');clearTimeout(tm);tm=setTimeout(()=>$('bar').classList.remove('show'),2200)};
 addEventListener('pointermove',show);
-stage.addEventListener('click',e=>{if(e.target.closest('a')||String(getSelection()))return;const it=e.target.closest('.it');if(it){it.querySelector('.f').classList.toggle('v');return}if(!narrow())next()});
-let tx,ty;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
-addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx,v=e.changedTouches[0].clientY-ty;if(Math.abs(d)>60&&Math.abs(v)<40&&!$('toc').classList.contains('on')&&!narrow())d<0?go(cur+1):go(cur-1,true)},{passive:true});
+stage.addEventListener('click',e=>{if(e.target.closest('a')||String(getSelection()))return;const fg=e.target.closest('.fig');if(fg&&fg.querySelector('[data-an]')){play();return}const it=e.target.closest('.it');if(it){it.querySelector('.f').classList.toggle('v');return}if(!narrow())next()});
+let sx,sy;addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx,v=e.changedTouches[0].clientY-sy;if(Math.abs(d)>60&&Math.abs(v)<40&&!$('toc').classList.contains('on')&&!narrow())d<0?go(cur+1):go(cur-1,true)},{passive:true});
 $('bp').onclick=prev;$('bn').onclick=next;$('bt').onclick=()=>toc(true);$('ba').onclick=ans;$('bf').onclick=full;$('bx').onclick=()=>toc(false);
 $('toc').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();toc(false);go(S.findIndex(s=>'#'+s.id===a.getAttribute('href')))}});
 stage.addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();go(S.findIndex(s=>'#'+s.id===a.getAttribute('href')))}});
-addEventListener('resize',fit);addEventListener('hashchange',hash);addEventListener('beforeprint',()=>S.forEach(tex));
+addEventListener('resize',fit);addEventListener('hashchange',hash);addEventListener('beforeprint',()=>{cancelAnimationFrame(raf);S.forEach(s=>{tex(s);const v=s.querySelector('svg[data-an]');if(v)frame(v,1)});cover(12000)});
 fit();const h0=S.findIndex(s=>s.id===location.hash.slice(1));go(h0<0?0:h0);show();window.deck={S,go,tex};
 }</script></body></html>
