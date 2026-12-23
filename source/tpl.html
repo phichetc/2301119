@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<title>แคลคูลัสธุรกิจ 2301119</title>
+<meta name="claude:search" content="สไลด์สอนวิชา 2301119 แคลคูลัสเชิงธุรกิจ 50 ชั่วโมง 16 หัวข้อ ภาษาไทย มีบทนิยาม ตัวอย่างทำทีละขั้น และแบบฝึกหัดที่กดเปิดเฉลยได้ โทนดำ ขาว ชมพู เลื่อนด้วยปุ่มลูกศรและกระโดดไปยังชั่วโมงที่ต้องการจากสารบัญ Business calculus lecture slides.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>/*FONTS*/</style>
+<style>/*KATEXCSS*/</style>
+<style>
+:root{color-scheme:light;--pink:#de5c8e;--deep:#b3265f;--pale:#fce8f0;--ink:#141214;--paper:#fff;--line:#e4d9de}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--ink);color:var(--ink);font-family:"Plex Looped","IBM Plex Sans Thai Looped",sans-serif;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0}
+.s{position:absolute;inset:0;display:none;flex-direction:column;background:var(--paper);overflow:hidden;font-size:30px;line-height:1.5}
+.s.on{display:flex}
+h1,h2,.big{font-family:"Plex Thai","IBM Plex Sans Thai",sans-serif;margin:0;text-wrap:balance}
+h2{font-size:42px;line-height:1.3;font-weight:700}
+.top{display:flex;justify-content:space-between;gap:24px;padding:22px 64px 0;font-size:18px;line-height:1.4;color:#6b5f65}
+.head{padding:8px 64px 0}
+.body{flex:1;min-height:0;padding:16px 64px 60px;display:flex;gap:40px}
+.txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px}
+.fig{flex:0 0 430px;align-self:flex-start}
+.fig svg{width:100%;height:auto;display:block}
+p,ul{margin:0}ul{padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+li{padding-left:28px;position:relative}li::before{content:"";position:absolute;left:4px;top:.62em;width:10px;height:10px;border-radius:50%;background:var(--pink)}
+li.n::before{display:none}li.n{padding-left:0}
+.d{background:var(--pale);border-radius:10px;padding:14px 22px}
+.d b.t{display:block;color:var(--deep);font-family:"Plex Thai",sans-serif}
+.note{color:#5d5157;font-size:.88em}
+.note b{color:var(--deep)}
+table{border-collapse:collapse;align-self:flex-start;min-width:62%}
+td,th{padding:8px 22px 8px 0;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle;font-weight:400}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+.ex .prob{background:var(--pale);padding:0 0 22px}
+.ex .prob .q{padding:8px 64px 0}
+.st{padding-left:44px;position:relative}
+.st::before{content:attr(data-n);position:absolute;left:0;top:.35em;width:29px;height:29px;border-radius:50%;background:var(--ink);color:#fff;font:600 16px/29px "Plex Thai",sans-serif;text-align:center}
+.f{visibility:hidden}.f.v,.all .f{visibility:visible}
+.pr{background:var(--ink);color:#fff}.pr .top{color:#c9bcc2}
+.pr .txt{gap:0}
+.it{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:center;padding:13px 0;border-bottom:1px solid #3b3438;cursor:pointer;flex:0 1 auto}
+.it .a{color:#ff9dc0}
+.hint{position:absolute;right:64px;bottom:20px;color:#c9bcc2;font-size:17px}
+.dv{background:var(--pink);color:var(--ink)}
+.dv .big{position:absolute;right:34px;bottom:-96px;font-size:560px;line-height:1;font-weight:700;color:var(--ink)}
+.dv .two{font-size:430px;bottom:-72px}
+.dv .in{padding:86px 64px;width:800px;display:flex;flex-direction:column;gap:24px;font-weight:600;height:100%}
+.dv h2{font-size:60px;line-height:1.25}
+.dv .hrs{margin-top:auto;font-size:22px;display:flex;flex-direction:column;gap:2px;font-weight:400}
+.cv{background:var(--ink);color:#fff}
+.cv svg{position:absolute;inset:0;width:100%;height:100%}
+.cv .in{position:relative;padding:76px 64px;display:flex;flex-direction:column;gap:18px;height:100%;width:760px}
+.cv h1{font-size:74px;line-height:1.2;font-weight:700}
+.cv small{margin-top:auto;font-size:19px;width:560px;line-height:1.5}
+.pl .g{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(9,auto);column-gap:56px;flex:1;font-size:21px;align-content:start}
+.pl a{display:grid;grid-template-columns:34px 1fr auto;gap:8px;color:inherit;text-decoration:none;padding:8px 0;border-bottom:1px solid var(--line)}
+.pl a b{color:var(--deep)}.pl a:hover{background:var(--pale)}
+.pg{position:absolute;right:64px;bottom:20px;font-size:17px;color:#6b5f65}
+.fit1{font-size:27.5px}.fit2{font-size:25px}.fit3{font-size:22.5px}
+.fit3 h2{font-size:35px}
+.fit3 .txt{gap:10px}.fit3 .it{padding:9px 0}.fit3 .d{padding:10px 20px}
+.katex{font-size:1.08em}.pr .katex,.dv .katex{color:inherit}
+#bar{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:4px;background:#141214;border:1px solid #5b5056;border-radius:12px;padding:4px;opacity:0;transition:opacity .2s;z-index:5}
+#bar.show,#bar:focus-within{opacity:1}
+button{white-space:nowrap;font:500 16px "Plex Thai",sans-serif;color:#fff;background:none;border:0;border-radius:8px;min-width:44px;height:44px;padding:0 14px;cursor:pointer}
+button:hover{background:#3b3438}button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+#toc{position:fixed;inset:0;background:#fff;color:var(--ink);overflow:auto;padding:28px max(24px,5vw) 90px;z-index:6;display:none;font-size:17px;line-height:1.5}
+#toc.on{display:block}
+#toc header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+#toc header button{background:var(--ink)}
+#toc .c{columns:340px;column-gap:40px}
+#toc section{break-inside:avoid;margin-bottom:20px}
+#toc h3{margin:0 0 4px;font:600 18px/1.4 "Plex Thai",sans-serif}
+#toc a{display:flex;gap:10px;color:inherit;text-decoration:none;padding:5px 0}#toc a:hover{color:var(--deep);text-decoration:underline}
+#toc a span{flex:0 0 26px;color:var(--deep);text-align:right}
+@media(max-width:700px) and (orientation:portrait){
+body{overflow:auto;background:#fff}#stage{position:static;width:auto;height:auto;transform:none!important}
+.s{position:relative;min-height:100dvh;font-size:17px;padding-bottom:70px}
+.top{padding:14px 18px 0;font-size:13px}.head{padding:6px 18px 0}h2,.fit2 h2,.fit3 h2{font-size:25px}
+.body{flex-direction:column;padding:14px 18px 20px;gap:18px}.fig{flex:none;width:100%;max-width:430px}
+.ex .prob .q{padding:6px 18px 0}.txt>*{max-width:100%}.txt,.q,.a,.d,.st,p,li{overflow-x:auto;overflow-y:hidden}
+table{display:block;overflow-x:auto;min-width:0}td,th{padding-right:14px}
+.it{grid-template-columns:minmax(0,1fr);gap:4px}.hint,.pg{display:none}
+.dv .in,.cv .in{width:auto;padding:40px 20px;min-height:90dvh;height:auto}.dv h2{font-size:34px}.dv .big{font-size:220px;bottom:-20px;right:10px;opacity:.9}.dv .hrs{font-size:16px;padding-bottom:210px;margin-top:0}
+.cv h1{font-size:42px}.cv small{width:auto;font-size:14px}
+.pl .g{grid-template-columns:minmax(0,1fr);grid-auto-flow:row;grid-template-rows:none;font-size:16px}
+#bar{opacity:1}#bar button{padding:0 9px;font-size:15px}.st{min-height:34px;flex-shrink:0}.st::before{top:0;width:26px;height:26px;line-height:26px;font-size:14px}}
+@media print{@page{size:1280px 720px;margin:0}body{overflow:visible;height:auto}#stage{position:static;transform:none!important;height:auto}
+.s{display:flex!important;position:relative;height:720px;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}.f{visibility:visible}#bar,#toc,.hint{display:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<main id="stage">
+<!--SLIDES-->
+</main>
+<nav id="bar" aria-label="ควบคุมสไลด์"><button id="bp" aria-label="ก่อนหน้า">←</button><button id="bn" aria-label="ถัดไป">→</button><button id="bt">สารบัญ</button><button id="ba">เปิดเฉลย</button><button id="bf">เต็มจอ</button></nav>
+<div id="toc" role="dialog" aria-label="สารบัญ"><header><h2>สารบัญ 50 ชั่วโมง</h2><button id="bx">ปิด</button></header><div class="c"><!--TOC--></div></div>
+<script>/*KATEXJS*/</script>
+<script>{
+const S=[...document.querySelectorAll('.s')],$=i=>document.getElementById(i),stage=$('stage');let cur=0;
+// สูตรเขียนเป็น $LaTeX$ ในเนื้อหา แก้ไขได้โดยตรง
+const tex=s=>{if(s.done)return;s.done=1;const w=document.createTreeWalker(s,4),L=[];while(w.nextNode())if(w.currentNode.data.includes('$')&&!w.currentNode.parentNode.closest('svg'))L.push(w.currentNode);
+ for(const n of L){const big=n.parentNode.closest('.st,.a,.q');const o=document.createElement('span');
+  n.data.split(/(\$[^$]+\$)/).forEach(t=>{if(/^\$.+\$$/.test(t)){const e=document.createElement('span');katex.render((big?'\\displaystyle ':'')+t.slice(1,-1),e,{throwOnError:false,strict:false,output:'html'});o.append(e)}else o.append(t)});n.replaceWith(...o.childNodes)}};
+const narrow=()=>matchMedia('(max-width:700px) and (orientation:portrait)').matches;
+const fit=()=>{if(narrow()){stage.style.transform='';return}const k=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform=`scale(${k}) translate(-50%,-50%)`};
+const go=(i,all)=>{i=Math.max(0,Math.min(S.length-1,i));S[cur].classList.remove('on');cur=i;const s=S[i];tex(s);s.classList.add('on');s.querySelectorAll('.f').forEach(f=>f.classList.toggle('v',!!all));if(narrow())scrollTo(0,0);
+ try{history.replaceState(null,'','#'+s.id)}catch(e){}setTimeout(()=>S[i+1]&&tex(S[i+1]),30)};
+const next=()=>{const f=S[cur].querySelector('.f:not(.v)');if(f&&!S[cur].classList.contains('all'))f.classList.add('v');else go(cur+1)};
+const prev=()=>{const v=S[cur].querySelectorAll('.f.v');if(v.length)v[v.length-1].classList.remove('v');else go(cur-1,true)};
+const toc=o=>{$('toc').classList.toggle('on',o);if(o)$('bx').focus()};
+const ans=()=>S[cur].querySelectorAll('.f').forEach(f=>f.classList.add('v'));
+const full=()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{})};
+const hash=()=>{const i=S.findIndex(s=>s.id===location.hash.slice(1));if(i>=0&&i!==cur)go(i)};
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;if($('toc').classList.contains('on')){if(k==='Escape')toc(false);return}
+ if(e.target.closest('button,a')&&(k===' '||k==='Enter'))return;
+ if(['ArrowRight','PageDown',' ','Enter'].includes(k)){e.preventDefault();next()}else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
+ else if(k==='ArrowDown'&&!narrow())go(cur+1);else if(k==='ArrowUp'&&!narrow())go(cur-1);else if(k==='Home')go(0);else if(k==='End')go(S.length-1);
+ else if(e.code==='KeyM')toc(true);else if(e.code==='KeyA')ans();else if(e.code==='KeyF')full()});
+let tm;const show=()=>{$('bar').classList.add('show');clearTimeout(tm);tm=setTimeout(()=>$('bar').classList.remove('show'),2200)};
+addEventListener('pointermove',show);
+stage.addEventListener('click',e=>{if(e.target.closest('a')||String(getSelection()))return;const it=e.target.closest('.it');if(it){it.querySelector('.f').classList.toggle('v');return}if(!narrow())next()});
+let tx,ty;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx,v=e.changedTouches[0].clientY-ty;if(Math.abs(d)>60&&Math.abs(v)<40&&!$('toc').classList.contains('on')&&!narrow())d<0?go(cur+1):go(cur-1,true)},{passive:true});
+$('bp').onclick=prev;$('bn').onclick=next;$('bt').onclick=()=>toc(true);$('ba').onclick=ans;$('bf').onclick=full;$('bx').onclick=()=>toc(false);
+$('toc').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();toc(false);go(S.findIndex(s=>'#'+s.id===a.getAttribute('href')))}});
+stage.addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();go(S.findIndex(s=>'#'+s.id===a.getAttribute('href')))}});
+addEventListener('resize',fit);addEventListener('hashchange',hash);addEventListener('beforeprint',()=>S.forEach(tex));
+fit();const h0=S.findIndex(s=>s.id===location.hash.slice(1));go(h0<0?0:h0);show();window.deck={S,go,tex};
+}</script></body></html>
